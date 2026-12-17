@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/zppsu-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZPPSU Senior High School Information & Campus Navigation Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('zppsu_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CkoIw82W.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BOswQoR3.css">
+  </head>
+  <body class="bg-slate-50 dark:bg-[#0a0a0a] text-slate-800 dark:text-white antialiased selection:bg-red-700 selection:text-white">
+
+    <!-- =====================================================================
+         EDITABLE HTML CONTENT IN VS CODE
+         You can edit any text, headings, placeholders, or button labels below
+         and save (Ctrl+S). Refresh http://localhost:5000 to see your changes!
+         ===================================================================== -->
+    <template id="zppsu-editable-html">
+      <!-- Portal Header & School Info -->
+      <div id="html-school-name">Zamboanga Peninsula Polytechnic State University</div>
+      <div id="html-portal-brand">ZPPSU SHS</div>
+      <div id="html-portal-badge">Campus Navigator</div>
+      <div id="html-school-year">Senior High School Program • A.Y. 2026–2027</div>
+      <div id="html-footer-left">© 2026 Zamboanga Peninsula Polytechnic State University • Senior High School Program</div>
+      <div id="html-footer-right">Campus Information & Navigation Portal • Authorized Access Only</div>
+
+      <!-- Login Landing Page Editable Text & Background -->
+      <span id="html-login-bg">/zppsu-bg.png</span>
+      <h1 id="html-login-title">Login to your account</h1>
+      <span id="html-username-placeholder">Username</span>
+      <span id="html-password-placeholder">Password</span>
+      <span id="html-remember-me">Remember Me</span>
+      <span id="html-login-button">Login</span>
+
+      <!-- Forgot Password Section -->
+      <h2 id="html-forgot-title">Forgot your password ?</h2>
+      <span id="html-forgot-prefix">no worries,</span>
+      <span id="html-forgot-link">please click here</span>
+      <span id="html-forgot-suffix">to reset your password.</span>
+
+      <!-- Account Registration & Activation Section -->
+      <p id="html-no-account-title">Don't have an account yet ?</p>
+      <button id="html-create-account-btn">Create an account (enrolled student)</button>
+      <button id="html-new-applicant-btn">New Applicant (freshman, transferee)</button>
+      <span id="html-activate-prefix">Existing account but not yet</span>
+      <span id="html-activate-link">Activated ?</span>
+    </template>
+
+    <!-- Main Application Root -->
+    <div id="root"></div>
+
+  </body>
+</html>

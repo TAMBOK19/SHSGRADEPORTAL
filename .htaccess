@@ -1,0 +1,43 @@
+# ZPPSU SHS Portal - Apache configuration for InfinityFree / freehosting.com
+# Upload this file to htdocs/ (same folder as index.html and the api/ folder).
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Pass the Authorization header through to PHP on CGI/FastCGI setups.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Block direct access to backend source code, configuration and tools.
+    RewriteRule ^api/(?:config\.php|config\.local\.php|src(?:/|$)|tools(?:/|$)) - [F,L,NC]
+
+    # Allow the API front controller to be requested directly without looping.
+    RewriteRule ^api/index\.php$ - [L]
+
+    # API front controller: /api and /api/<route> are handled by api/index.php.
+    RewriteRule ^api(?:/.*)?$ api/index.php [QSA,L]
+
+    # Downloadable archive endpoint (PHP serves the file when present, or the
+    # original "Archive file not found." 404 response when it is absent).
+    RewriteRule ^ZPPSU-SHS-Portal-Ready\.zip$ api/index.php [QSA,L]
+
+    # Serve real files (assets, images) and folders directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Single-page application fallback for client-side routes.
+    RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(?:jpg|jpeg|png|gif|webp|svg|ico|woff2?)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
